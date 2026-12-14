@@ -14,9 +14,9 @@
   <meta name="mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-title" content="Seesternwerkstatt">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-  <link rel="stylesheet" href="schriften/schriften.css?v=53">
-  <link rel="stylesheet" href="css/tokens.css?v=53">
-  <link rel="stylesheet" href="css/sw.css?v=53">
+  <link rel="stylesheet" href="schriften/schriften.css?v=54">
+  <link rel="stylesheet" href="css/tokens.css?v=54">
+  <link rel="stylesheet" href="css/sw.css?v=54">
 </head>
 <body>
   <div class="grund" aria-hidden="true"></div>
@@ -54,8 +54,9 @@
         <li>der Vorname</li>
         <li>ein achtstelliger Zugangscode, der die Anmeldung ersetzt</li>
         <li>der Zeitpunkt, an dem die Lehrkraft den Zugang freigeschaltet hat</li>
+        <li>welche Lernplattformen die Lehrkraft für das Kind einzeln gesperrt hat</li>
       </ul>
-      <p>Die Seesternwerkstatt liest daraus den Vornamen, um das Kind zu begrüßen und auf die Urkunde zu schreiben, und ob es ein Testzugang der Lehrkraft ist. Sie ändert an diesem Konto nichts. Es werden keine Nachnamen, Geburtsdaten, Anschriften, Telefonnummern oder E-Mail-Adressen der Kinder erhoben. Für die Anmeldung legt die Seite im Hintergrund ein Konto an, dessen Kennung nur aus dem Zugangscode besteht.</p>
+      <p>Die Seesternwerkstatt liest daraus den Vornamen, um das Kind zu begrüßen und auf die Urkunde zu schreiben, ob es ein Testzugang der Lehrkraft ist und ob die Lehrkraft die Seesternwerkstatt für dieses Kind gesperrt hat. Sie ändert an diesem Konto nichts. Es werden keine Nachnamen, Geburtsdaten, Anschriften, Telefonnummern oder E-Mail-Adressen der Kinder erhoben. Für die Anmeldung legt die Seite im Hintergrund ein Konto an, dessen Kennung nur aus dem Zugangscode besteht.</p>
       <p>Nach der Anmeldung fragt die Seesternwerkstatt außerdem in der Datenbank nach, ob die Lehrkraft sie für die Klasse freigegeben hat. Dieses Dokument enthält keine Daten von Kindern.</p>
 
       <h3>Der Stand in der Seesternwerkstatt</h3>
@@ -70,7 +71,7 @@
       <p><b>Urkunde:</b> Im Sammelbuch kann das Kind eine Urkunde als PDF erstellen (Vorname, Datum, verdiente Stempel, „Das kann ich schon“). Sie entsteht vollständig im Browser auf dem Gerät und wird weder in der Datenbank noch sonst irgendwo gespeichert. Nur wenn das Kind selbst „Teilen“ antippt, öffnet sich das Teilen-Menü des Geräts (zum Beispiel AirDrop oder Mail). Wohin die Datei dann geht, entscheidet die Person am Gerät.</p>
 
       <h3>Protokoll der Lehrkräfte</h3>
-      <p>Im gemeinsamen Konto führen die Lehrkräfte ein Protokoll über Vorgänge mit Kinderdaten, auch für diese Plattform: Löschen, Zurücksetzen, Auskunft, Sichern und Zurückspielen der Datenbank, Sperren und Freischalten von Zugängen, Änderungen der Freigaben der Plattformen und der Testzugänge sowie erfasste Datenpannen. Ein Eintrag enthält den Zeitpunkt, den Vorgang, die Codes der betroffenen Kinder (ohne Namen), die betroffenen Plattformen, die Zahl der gelöschten oder geschriebenen Datensätze und die Anmeldeadresse der Lehrkraft, die gehandelt hat. Bei einer erfassten Datenpanne kommen das Datum, eine kurze Beschreibung und die Maßnahmen dazu. Lernstände oder andere Inhalte stehen nicht darin. Wie lange das Protokoll bleibt, steht unter 7.</p>
+      <p>Im gemeinsamen Konto führen die Lehrkräfte ein Protokoll über Vorgänge mit Kinderdaten, auch für diese Plattform: Löschen, Zurücksetzen, Auskunft, Sichern und Zurückspielen der Datenbank, Sperren und Freischalten von Zugängen, Änderungen der Freigaben der Plattformen (für die Klasse oder einzelne Kinder) und der Testzugänge sowie erfasste Datenpannen. Ein Eintrag enthält den Zeitpunkt, den Vorgang, die Codes der betroffenen Kinder (ohne Namen), die betroffenen Plattformen, die Zahl der gelöschten oder geschriebenen Datensätze und die Anmeldeadresse der Lehrkraft, die gehandelt hat. Bei einer erfassten Datenpanne kommen das Datum, eine kurze Beschreibung und die Maßnahmen dazu. Lernstände oder andere Inhalte stehen nicht darin. Wie lange das Protokoll bleibt, steht unter 7.</p>
 
       <h3>Technisch notwendige Daten</h3>
       <p>Beim Aufruf der Seite verarbeiten die eingesetzten Anbieter, wie bei jeder Webseite, Verbindungsdaten einschließlich der IP-Adresse. Der Verantwortliche wertet diese Daten nicht aus. Es sind keine Zugriffsstatistik und keine Analysewerkzeuge eingebunden.</p>
@@ -102,6 +103,7 @@
         <li>die Anmeldung, damit das Kind beim nächsten Öffnen nicht erneut den Code eintippen muss</li>
         <li>einen Zwischenspeicher der Datenbank (Firebase), der zuletzt geladene Daten des Kindes für Zeiten ohne Internet bereithält</li>
         <li>einen Vermerk, wenn eine Abmeldung ohne Internetverbindung noch abzuschließen ist. Er enthält keinen Code und keinen Namen.</li>
+        <li>einen Vermerk, wenn die Lehrkraft die Seesternwerkstatt für das Kind gesperrt hat, damit die Sperre auch ohne Internet gilt. Er enthält keinen Code und keinen Namen und wird gelöscht, sobald die Sperre aufgehoben ist und das Kind sich mit Internet anmeldet.</li>
       </ul>
       <p>Diese Speicherung ist für den ausdrücklich gewünschten Dienst unbedingt erforderlich (§ 25 Abs. 2 Nr. 2 TDDDG). Eine Einwilligung ist dafür nicht nötig. Es werden keine Cookies zu Werbe- oder Analysezwecken gesetzt. Die Seite bittet den Browser außerdem, die Daten nicht von selbst zu löschen. Ob er das tut, entscheidet der Browser.</p>
       <p><b>Geteilte Geräte:</b> Mit „Abmelden“ endet die Anmeldung. Der Stand des Kindes bleibt aber im Browser dieses Geräts liegen, damit es dort auch ohne Internet weitermachen kann. Angezeigt wird er nur nach Eingabe des Codes. Wer ein Gerät weitergibt, kann die Daten der Seite in den Einstellungen des Browsers löschen (Websitedaten).</p>
